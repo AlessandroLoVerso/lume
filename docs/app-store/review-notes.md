@@ -27,11 +27,11 @@ Only so users can shield the original social apps on their own device and be sen
 PRIVACY
 No Lume account, server, analytics, ads or third-party SDKs. Stats, routines, preferences stay on device. Local notifications only. Data Not Collected.
 
-OPEN SOURCE (GPL-3.0): <GITHUB REPO URL>
+OPEN SOURCE (GPL-3.0): https://github.com/AlessandroLoVerso/lume
 
 TEST WITHOUT LOGIN
 1. Launch, complete the short onboarding (Screen Time can be skipped).
-2. Home tab: open YouTube from the carousel. No Shorts shelf; search and play any video.
+2. Home tab: open YouTube from the grid. No Shorts shelf; search and play any video.
 3. "Incolla un link" (Paste a link; on Home or in the large widget): paste a youtube.com/shorts/ URL. It opens as a normal video; swiping to the next short is not possible.
 4. Open Reddit: Popular and r/all are hidden.
 5. Swipe up from the bottom edge or use the top pill menu to return to Home. "Benessere" (Wellbeing) tab shows on-device time, hidden items and routines.
@@ -69,7 +69,7 @@ Background audio keeps a web video's sound playing when the screen locks ("Tu" (
 - The test steps above match the final UI labels (written from the source on 2026-10-21; tabs are
   "Home · Benessere · Blocco · Tu"). Check in particular where "Incolla un link" sits on the rebuilt Home.
 - An in-app link to the privacy policy exists (guideline 5.1.1(i)); not present in the source on 2026-10-21.
-- Replace `<GITHUB REPO URL>`.
+- Replace `https://github.com/AlessandroLoVerso/lume`.
 
 ## Sources
 - [App Review Guidelines (1.2, 2.5.1, 2.5.4, 4.2, 5.1.1, 5.2.1–5.2.3)](https://developer.apple.com/app-store/review/guidelines/)
