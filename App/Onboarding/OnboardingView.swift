@@ -193,7 +193,7 @@ struct OnboardingView: View {
     private func loadInitialState() async {
         let prefs = AppPrefs.shared
         name = prefs.userName
-        // L'ordine dei social è quello del carosello della Home e del widget.
+        // L'ordine dei social è quello della griglia della Home e del widget.
         selected = prefs.enabledPlatforms
         // Rivedendo l'introduzione si parte dalle scelte attuali, non dai valori iniziali.
         if prefs.hasEverOnboarded {

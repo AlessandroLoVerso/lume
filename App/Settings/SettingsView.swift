@@ -37,7 +37,7 @@ struct SettingsView: View {
         } header: {
             Text("I tuoi social")
         } footer: {
-            Text("I social attivi compaiono nel carosello della Home e nel widget.")
+            Text("I social attivi compaiono nella Home e nel widget.")
         }
     }
 

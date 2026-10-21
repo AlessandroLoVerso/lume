@@ -37,7 +37,7 @@ final class AppPrefs: ObservableObject {
     /// true dopo il primo onboarding completo: "Rivedi l'introduzione" parte dalle scelte attuali.
     var hasEverOnboarded: Bool { defaults.bool(forKey: Key.hasEverOnboarded) }
 
-    /// Social attivi, nell'ordine in cui compaiono (carosello della Home, widget).
+    /// Social attivi, nell'ordine in cui compaiono (griglia della Home, widget).
     @Published private(set) var enabledPlatforms: [Platform] {
         didSet {
             defaults.set(enabledPlatforms.map(\.rawValue), forKey: Key.enabled)

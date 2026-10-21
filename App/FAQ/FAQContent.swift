@@ -37,7 +37,7 @@ enum FAQContent {
                 symbol: "arrow.up.to.line",
                 question: "Come torno alla Home di Lume da un social?",
                 answer: """
-                I social si aprono a schermo intero, dal carosello della Home, dal widget o dalla notifica della schermata di blocco.
+                I social si aprono a schermo intero, dalla Home, dal widget o dalla notifica della schermata di blocco.
 
                 Per tornare alla Home di Lume scorri verso l'alto dal bordo in basso dello schermo. Un secondo scorrimento chiude l'app, come sempre su iPhone.
                 """
