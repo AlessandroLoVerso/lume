@@ -51,6 +51,8 @@ targets:
         UILaunchScreen:
           UIColorName: LaunchBackground
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        # Solo verticale: niente multitasking dell'iPad (richiesto dall'App Store per le app solo verticali).
+        UIRequiresFullScreen: true
         # Audio di YouTube che continua a schermo spento o in un'altra app.
         UIBackgroundModes: [audio]
         # Conto alla rovescia della Modalità post nella Dynamic Island.
