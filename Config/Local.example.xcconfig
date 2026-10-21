@@ -1,0 +1,4 @@
+// Copia questo file in Config/Local.xcconfig (escluso da git) e metti i tuoi valori.
+// Team ID: developer.apple.com → Account → Membership details.
+APP_BUNDLE_ID = com.tuonome.lume
+DEVELOPMENT_TEAM = ABCDE12345

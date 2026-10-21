@@ -1,0 +1,191 @@
+# Progetto Xcode di Lume, generato con XcodeGen:
+#   brew install xcodegen
+#   xcodegen generate
+#   open Lume.xcodeproj
+
+name: Lume
+
+options:
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+
+# APP_BUNDLE_ID e DEVELOPMENT_TEAM arrivano da qui: i tuoi valori vanno in
+# Config/Local.xcconfig (vedi Config/Local.example.xcconfig).
+configFiles:
+  Debug: Config/Signing.xcconfig
+  Release: Config/Signing.xcconfig
+
+settings:
+  base:
+    CODE_SIGN_STYLE: Automatic
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+
+targets:
+  # ---------- App principale ----------
+  Lume:
+    type: application
+    platform: iOS
+    sources:
+      - path: Privacy/PrivacyInfo.xcprivacy
+        buildPhase: resources
+      - path: App
+      - path: Shared
+      - path: Extensions/LiveActivity/PostModeAttributes.swift
+      - path: Scripts
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID)
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+    info:
+      path: Support/Lume-Info.plist
+      properties:
+        CFBundleDisplayName: Lume
+        LumeAppGroup: group.$(APP_BUNDLE_ID)
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        # Audio di YouTube che continua a schermo spento o in un'altra app.
+        UIBackgroundModes: [audio]
+        # Conto alla rovescia della Modalità post nella Dynamic Island.
+        NSSupportsLiveActivities: true
+        NSCameraUsageDescription: Per scattare foto da pubblicare o inviare nei messaggi.
+        NSMicrophoneUsageDescription: Per registrare video e messaggi vocali.
+        NSPhotoLibraryUsageDescription: Per scegliere foto e video da pubblicare o inviare.
+        ITSAppUsesNonExemptEncryption: false
+        # lume://open/<social>, lume://link?url=…, lume://paste (widget e schermata di blocco)
+        CFBundleURLTypes:
+          - CFBundleURLName: $(APP_BUNDLE_ID)
+            CFBundleURLSchemes: [lume]
+    entitlements:
+      path: Support/Lume.entitlements
+      properties:
+        com.apple.developer.family-controls: true
+        com.apple.security.application-groups:
+          - group.$(APP_BUNDLE_ID)
+    dependencies:
+      - target: LumeShieldConfig
+      - target: LumeShieldAction
+      - target: LumeMonitor
+      - target: LumeLiveActivity
+
+  # ---------- Widget: Live Activity della Modalità post + lanciatore dei social ----------
+  LumeLiveActivity:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Privacy/PrivacyInfo.xcprivacy
+        buildPhase: resources
+      - path: Extensions/LiveActivity
+      - path: App/Platform.swift
+      - path: App/Design/Theme.swift
+      - path: App/Design/Platform+Style.swift
+      - path: App/Design/Components.swift
+      - path: Shared/AppGroup.swift
+      - path: Shared/SharedPrefs.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID).liveactivity
+    info:
+      path: Support/LiveActivity-Info.plist
+      properties:
+        CFBundleDisplayName: Lume
+        LumeAppGroup: group.$(APP_BUNDLE_ID)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    entitlements:
+      path: Support/LiveActivity.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.$(APP_BUNDLE_ID)
+
+  # ---------- Schermata di blocco personalizzata ----------
+  LumeShieldConfig:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Privacy/PrivacyInfo.xcprivacy
+        buildPhase: resources
+      - path: Extensions/ShieldConfiguration
+      - path: App/Platform.swift
+      - path: Shared/AppGroup.swift
+      - path: Shared/AppPairing.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID).shieldconfig
+    info:
+      path: Support/ShieldConfig-Info.plist
+      properties:
+        CFBundleDisplayName: Lume Shield
+        LumeAppGroup: group.$(APP_BUNDLE_ID)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.ManagedSettingsUI.shield-configuration-service
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ShieldConfigurationExtension
+    entitlements:
+      path: Support/ShieldConfig.entitlements
+      properties:
+        com.apple.developer.family-controls: true
+        com.apple.security.application-groups:
+          - group.$(APP_BUNDLE_ID)
+
+  # ---------- Pulsanti della schermata di blocco ----------
+  LumeShieldAction:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Privacy/PrivacyInfo.xcprivacy
+        buildPhase: resources
+      - path: Extensions/ShieldAction
+      - path: App/Platform.swift
+      - path: Shared/AppGroup.swift
+      - path: Shared/AppPairing.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID).shieldaction
+    info:
+      path: Support/ShieldAction-Info.plist
+      properties:
+        CFBundleDisplayName: Lume Shield Action
+        LumeAppGroup: group.$(APP_BUNDLE_ID)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.ManagedSettings.shield-action-service
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ShieldActionExtension
+    entitlements:
+      path: Support/ShieldAction.entitlements
+      properties:
+        com.apple.developer.family-controls: true
+        com.apple.security.application-groups:
+          - group.$(APP_BUNDLE_ID)
+
+  # ---------- Fine della Modalità post (gira in background) ----------
+  LumeMonitor:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Privacy/PrivacyInfo.xcprivacy
+        buildPhase: resources
+      - path: Extensions/Monitor
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID).monitor
+    info:
+      path: Support/Monitor-Info.plist
+      properties:
+        CFBundleDisplayName: Lume Monitor
+        LumeAppGroup: group.$(APP_BUNDLE_ID)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.deviceactivity.monitor-extension
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).LumeMonitor
+    entitlements:
+      path: Support/Monitor.entitlements
+      properties:
+        com.apple.developer.family-controls: true
+        com.apple.security.application-groups:
+          - group.$(APP_BUNDLE_ID)

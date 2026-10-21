@@ -1,0 +1,7 @@
+// Firma del progetto. Questi sono segnaposto per chi clona Lume:
+// i tuoi valori vanno in Config/Local.xcconfig (escluso da git).
+// Copia Config/Local.example.xcconfig in Config/Local.xcconfig e cambialo.
+APP_BUNDLE_ID = com.example.lume
+DEVELOPMENT_TEAM =
+
+#include? "Local.xcconfig"

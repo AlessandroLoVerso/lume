@@ -1,0 +1,16 @@
+# Generati da `xcodegen generate`
+Lume.xcodeproj/
+Support/*
+!Support/.gitkeep
+
+# Xcode
+DerivedData/
+xcuserdata/
+*.xcuserstate
+.DS_Store
+
+# Cartella intermedia di xcodebuild -alltargets
+build/
+
+# Firma personale (vedi Config/Local.example.xcconfig)
+Config/Local.xcconfig
