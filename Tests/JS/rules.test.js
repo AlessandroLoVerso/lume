@@ -365,10 +365,13 @@ test('IG: messaggi "blocked" con what Reel / Esplora, prima del redirect', async
 });
 test('IG: nasconde dirette, negozio e post sponsorizzati', async () => {
   const e = makeEnv('https://www.instagram.com/'); e.load('instagram'); await tick();
-  for (const href of ['/live/abc/', '/shop/', '/shopping/xyz/', '/someuser/live/']) {
+  for (const href of ['/live/abc/', '/shop', '/shop/', '/shop/xyz/', '/shop?ref=tab', '/shopping/xyz/', '/someuser/live/']) {
     assert.ok(e.cssHides(h('a', { href })), href);
   }
-  assert.ok(!e.cssHides(h('a', { href: '/someuser/' })));
+  // Un profilo che inizia per "shop" non è il negozio.
+  for (const href of ['/someuser/', '/shopify/', '/shop.anna/p/ABC/']) {
+    assert.ok(!e.cssHides(h('a', { href })), href);
+  }
   const ad = h('article', {}, h('span', {}, 'Sponsorizzato'));
   const ok = h('article', {}, h('span', {}, 'ciao'));
   e.body.append(ad, ok); e.mutate();
@@ -721,10 +724,15 @@ test('FB: reel singolo come Instagram (link diretto sì, tocco sì una volta, sc
 });
 test('FB: nasconde link a Watch/Reels e sponsorizzati (non i reel nel feed); hideFeed', async () => {
   const e = makeEnv('https://www.facebook.com/'); e.load('facebook'); await tick();
-  for (const href of ['/watch/', '/watch', '/reels/', 'https://www.facebook.com/watch/?ref=tab']) {
+  for (const href of ['/watch/', '/watch', '/reels/', 'https://www.facebook.com/watch/?ref=tab',
+    'https://www.facebook.com/watch', 'https://www.facebook.com/watch?v=1',
+    'https://www.facebook.com/reels', 'https://www.facebook.com/reels/', 'https://www.facebook.com/reels?ref=tab']) {
     assert.ok(e.cssHides(h('a', { href })), href);
   }
-  assert.ok(!e.cssHides(h('a', { href: '/watchlist' })));
+  // Una pagina che inizia per "watch" o "reels" non è Watch né il feed dei Reels.
+  for (const href of ['/watchlist', 'https://www.facebook.com/watchesofrome', 'https://www.facebook.com/reelsfanpage']) {
+    assert.ok(!e.cssHides(h('a', { href })), href);
+  }
   assert.ok(!e.cssHides(h('div', { role: 'feed' })));
   const reel = h('div', { role: 'article' }, h('a', { href: '/reel/9' }));
   const ad = h('div', { role: 'article' }, h('span', {}, 'Sponsorizzato'));

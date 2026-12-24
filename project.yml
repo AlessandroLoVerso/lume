@@ -61,6 +61,7 @@ targets:
         NSCameraUsageDescription: Per scattare foto da pubblicare o inviare nei messaggi.
         NSMicrophoneUsageDescription: Per registrare video e messaggi vocali.
         NSPhotoLibraryUsageDescription: Per scegliere foto e video da pubblicare o inviare.
+        NSPhotoLibraryAddUsageDescription: Per salvare nella tua libreria le immagini che scegli.
         ITSAppUsesNonExemptEncryption: false
         # lume://open/<social>, lume://link?url=…, lume://paste (widget e schermata di blocco)
         CFBundleURLTypes:
