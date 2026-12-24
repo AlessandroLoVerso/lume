@@ -18,7 +18,7 @@
     /* Tab Reels nella barra in basso e nei profili */
     a[href="/reels/"], a[href^="/reels/"], a[href$="/reels/"],
     /* Dirette e negozio */
-    a[href*="/live/"], a[href^="/shop"], a[href*="/shopping/"] { display: none !important; }
+    a[href*="/live/"], a[href="/shop"], a[href^="/shop/"], a[href^="/shop?"], a[href="/shopping"], a[href*="/shopping/"] { display: none !important; }
   `];
   if (cfg.hideFeed) {
     css.push(`html[data-lume-path="home"] main article { display: none !important; }`);

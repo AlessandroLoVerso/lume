@@ -10,8 +10,10 @@
   // ---------- 1. Nascondere ----------
   const css = [`
     /* Video (Watch) e Reels nei menu */
-    a[href="/watch"], a[href^="/watch/"], a[href^="/watch?"], a[href*="facebook.com/watch"],
-    a[href="/reels"], a[href^="/reels/"], a[href*="facebook.com/reels"],
+    a[href="/watch"], a[href^="/watch/"], a[href^="/watch?"],
+    a[href$="facebook.com/watch"], a[href*="facebook.com/watch/"], a[href*="facebook.com/watch?"],
+    a[href="/reels"], a[href^="/reels/"],
+    a[href$="facebook.com/reels"], a[href*="facebook.com/reels/"], a[href*="facebook.com/reels?"],
     /* Etichetta "Sponsorizzato" come link */
     a[aria-label="Sponsorizzato"], a[aria-label="Sponsored"] { display: none !important; }
   `];
